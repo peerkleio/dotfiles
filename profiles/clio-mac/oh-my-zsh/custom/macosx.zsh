@@ -4,6 +4,12 @@ ZSH_THEME="powerlevel10k/powerlevel10k"
 
 source "${HOME}/.config/zsh/macos-base.zsh"
 
+# Docker Compose 5 builds via buildx bake, which refuses the Dockerfile-with-features the
+# devcontainer CLI writes outside the build context. launchctl passes it to GUI apps
+# (VS Code) started after this shell; they must be restarted to pick it up.
+export BUILDX_BAKE_ENTITLEMENTS_FS=0
+launchctl setenv BUILDX_BAKE_ENTITLEMENTS_FS 0
+
 export PYENV_ROOT="$HOME/.pyenv"
 export PATH="$PYENV_ROOT/bin:$PATH"
 
