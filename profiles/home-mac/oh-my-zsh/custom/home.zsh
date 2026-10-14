@@ -8,5 +8,5 @@ export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
 
-# Secrets
-[[ -f "$HOME/.zsh_secrets" ]] && source "$HOME/.zsh_secrets"
+# 1Password shell plugins (gh, doctl) — tokens injected per command instead of exported globally
+[[ -f "$HOME/.config/op/plugins.sh" ]] && source "$HOME/.config/op/plugins.sh"
