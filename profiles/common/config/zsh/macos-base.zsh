@@ -1,6 +1,9 @@
 # Shared macOS config — sourced by profile macosx.zsh files
 # NOT placed in oh-my-zsh/custom/ to avoid double-loading
 
+# Debian may not have en_CA generated, so the locale is set on macOS only
+export LANG=en_CA.UTF-8
+
 # Editor
 if [[ -n $SSH_CONNECTION ]]; then
   export EDITOR='vim'

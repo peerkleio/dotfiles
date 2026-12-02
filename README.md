@@ -6,13 +6,14 @@ This repository manages terminal and shell configuration for multiple environmen
 - Profile-based setup for macOS, Debian, and shared/common configs
 - Automated installation using Dotbot
 - Modular Zsh and Oh My Zsh configuration
-- Package lists for each environment
+- apt package list for Debian
 
 ## Requirements
 - `git`
 - `bash`
+- `zsh` and [Oh My Zsh](https://ohmyz.sh/) installed first (profiles link into `~/.oh-my-zsh/custom/`)
 - [Dotbot](https://github.com/anishathalye/dotbot) (included as a submodule)
-- For macOS: [Homebrew](https://brew.sh/), optionally a `Brewfile` for package management
+- For macOS: [Homebrew](https://brew.sh/)
 - For Zsh plugins: `rbenv`, `nodenv`, `pyenv` (optional, but scripts check for them)
 
 ## Setup
@@ -27,13 +28,10 @@ This repository manages terminal and shell configuration for multiple environmen
    ```
    The script will auto-detect your environment and apply the appropriate profile.
 
-3. **(Optional) Homebrew packages on macOS:**
-   Consider using a `Brewfile` for reproducible package management. See [Homebrew Bundle](https://github.com/Homebrew/homebrew-bundle).
-
 ## Extending
 - Add new profiles in the `profiles/` directory with a `detect` script and `install.conf.yaml`.
 - Place custom Zsh scripts in the appropriate `oh-my-zsh/custom/` directory.
-- Update package lists as needed for each environment.
+- Add Debian packages to `profiles/debian/packages` (installed with apt).
 
 ## Security
 - Do **not** store secrets or API keys directly in these files. Use environment variables or secret managers.
