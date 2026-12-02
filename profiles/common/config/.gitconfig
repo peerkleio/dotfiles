@@ -32,7 +32,8 @@
   rsk = rebase --skip
   rms = rebase master
   stash-all = stash save --include-untracked
-  cleanup = "!f(){ git branch -vv | grep 'origin/.*: gone]' | awk '{print $1}' | xargs git branch -D; };f"
+  cleanup = !git cleanup-dry | xargs -r git branch -D
+  cleanup-dry = !git fetch --all --prune --quiet && git for-each-ref --format='%(upstream:track)|%(worktreepath)|%(refname:short)' refs/heads | awk -F'|' '$1 == \"[gone]\" && $2 == \"\" {print $3}'
         deletedone = "!f() { git fetch -p && git branch -vv | \\\n  perl -wne 'print \"$1\\n\" if m/^\\s*(\\S+)\\s+[0-9a-f]+\\s+\\[\\S+: gone\\]/;' | \\\n  xargs git branch -D; }; f"
 [status]
   showUntrackedFiles = all

@@ -10,3 +10,5 @@ export NVM_DIR="$HOME/.nvm"
 
 # 1Password shell plugins (gh, doctl) — tokens injected per command instead of exported globally
 [[ -f "$HOME/.config/op/plugins.sh" ]] && source "$HOME/.config/op/plugins.sh"
+
+alias gam="$HOME/bin/gam7/gam"
