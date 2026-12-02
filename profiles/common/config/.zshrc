@@ -135,4 +135,13 @@ autoload -Uz compinit
 compinit
 # End of Docker CLI completions
 
+export DO_NOT_TRACK=1
+
+# opencode
+export PATH=/Users/peerallan/.opencode/bin:$PATH
+
+# ====== Clio dev (managed by `dev`) ======
+[ -f "$HOME/.clio/shellrc" ] && . "$HOME/.clio/shellrc"
 [[ -d "/opt/clio/bin/devxp" ]] && export PATH="/opt/clio/bin/devxp:$PATH"
+[[ -d "$HOME/.local/bin" ]] && export PATH="$HOME/.local/bin:$PATH"
+# ====== End Clio dev ======
