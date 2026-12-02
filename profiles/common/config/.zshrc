@@ -138,7 +138,7 @@ compinit
 export DO_NOT_TRACK=1
 
 # opencode
-export PATH=/Users/peerallan/.opencode/bin:$PATH
+export PATH="$HOME/.opencode/bin:$PATH"
 
 # ====== Clio dev (managed by `dev`) ======
 [ -f "$HOME/.clio/shellrc" ] && . "$HOME/.clio/shellrc"
