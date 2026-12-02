@@ -10,5 +10,7 @@
       path: profiles/clio-mac/oh-my-zsh/custom/macosx.zsh
     ~/.gitconfig-user:
       path: profiles/common/config/gitconfig-user-work
+    ~/.gitconfig-signing:
+      path: profiles/clio-mac/config/gitconfig-signing
 # - shell:
 #   -

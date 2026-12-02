@@ -32,3 +32,7 @@ fi
 
 [[ -f "$HOME/.clio_profile" ]] && source "$HOME/.clio_profile"
 [[ -f "$HOME/.cargo/env" ]] && source "$HOME/.cargo/env"
+
+# Let Claude Code discover models available through the gateway
+export CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY=1
+export AWS_DEFAULT_REGION=us-east-1
