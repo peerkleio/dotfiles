@@ -86,7 +86,6 @@ plugins=(
   gh
   git
   golang
-  gpg-agent
   macos
   rails
   vscode
