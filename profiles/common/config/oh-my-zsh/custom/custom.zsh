@@ -5,4 +5,4 @@ export LANG=en_CA.UTF-8
 setopt HIST_IGNORE_DUPS
 setopt HIST_FIND_NO_DUPS
 setopt EXTENDED_HISTORY
-export HIST_IGNORE_PATTERN="(htpasswd *|cd *|ls *|git *|export AWS_*)"
+HISTORY_IGNORE="(htpasswd *|cd *|ls *|git *|export AWS_*)"

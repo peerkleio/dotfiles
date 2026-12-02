@@ -2,11 +2,11 @@
   path = ~/.gitconfig-user
 [alias]
   co = checkout
-  com = "!f() { git checkout $(git_main_branch); };f"
+  com = "!git checkout $(git rev-parse -q --verify refs/heads/main >/dev/null && echo main || echo master)"
   cob = checkout -b
   st = status
   ci = commit -va
-  cv = checkoutommit -v
+  cv = commit -v
   br = branch
   brd = branch -d
   brm = checkout master -b
@@ -14,7 +14,7 @@
   mt = mergetool
   mrgm = merge master
   ls = branch -a
-  wtf = whatchanged -p
+  wtf = log -p --no-merges
   undo = reset --soft HEAD^
   plog = log --pretty=tformat:"%h %Cblue%cr%Creset %cn %Cgreen%s%Creset"
   unstage = reset HEAD
@@ -56,8 +56,6 @@
 [grep]
   lineNumber = true
         extendRegexp = true
-[credential]
-  helper = osxkeychain
 [filter "media"]
   clean = git-media-clean %f
   smudge = git-media-smudge %f
@@ -91,9 +89,9 @@
 	directory = /workspaces/mb-open
 [credential "https://github.com"]
 	helper =
-	helper = !/opt/homebrew/bin/gh auth git-credential
+	helper = !gh auth git-credential
 [credential "https://gist.github.com"]
 	helper =
-	helper = !/opt/homebrew/bin/gh auth git-credential
+	helper = !gh auth git-credential
 [include]
   path = ~/.gitconfig-signing
