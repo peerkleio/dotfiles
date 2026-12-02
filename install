@@ -39,7 +39,7 @@ for PROFILE_DIR in profiles/*; do
   if "${DETECT_CMD}"; then
     printf "\033[0;32m==> 🟢 Profile ${PROFILE} detected: running dotbot\033[0m\n"
      "${BASEDIR}/${DOTBOT_DIR}/${DOTBOT_BIN}" -d "${BASEDIR}" -c "${PROFILE_DIR}/install.conf.yaml" "$@"
-    printf "\033[0;32m==> ✅ Profile ${PROFILE} configured.\n"
+    printf "\033[0;32m==> ✅ Profile ${PROFILE} configured.\033[0m\n"
 
   else
     printf "\033[0;32m==> 🟡 Profile ${PROFILE} not detected: skipping dotbot\033[0m\n"
