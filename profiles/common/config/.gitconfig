@@ -34,7 +34,6 @@
   stash-all = stash save --include-untracked
   cleanup = !git cleanup-dry | xargs -r git branch -D
   cleanup-dry = !git fetch --all --prune --quiet && git for-each-ref --format='%(upstream:track)|%(worktreepath)|%(refname:short)' refs/heads | awk -F'|' '$1 == \"[gone]\" && $2 == \"\" {print $3}'
-        deletedone = "!f() { git fetch -p && git branch -vv | \\\n  perl -wne 'print \"$1\\n\" if m/^\\s*(\\S+)\\s+[0-9a-f]+\\s+\\[\\S+: gone\\]/;' | \\\n  xargs git branch -D; }; f"
 [status]
   showUntrackedFiles = all
 [transfer]
@@ -52,13 +51,9 @@
   excludesfile = ~/.gitignore_global
 [pull]
   rebase = true
-        prune = true
 [grep]
   lineNumber = true
         extendRegexp = true
-[filter "media"]
-  clean = git-media-clean %f
-  smudge = git-media-smudge %f
 [merge]
   ff = only
 [github]
@@ -67,8 +62,6 @@
   clean = git lfs clean %f
   smudge = git lfs smudge %f
   required = true
-[commit]
-  # gpgsign = true
 [fetch]
   fsckobjects = false
         prune = true

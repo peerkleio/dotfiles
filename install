@@ -10,11 +10,6 @@ for cmd in git bash; do
   fi
 done
 
-# Check for Dotbot
-if [ ! -x "dotbot/bin/dotbot" ]; then
-  git submodule update --init --recursive
-fi
-
 # Usage/help message
 if [[ "$1" == "-h" || "$1" == "--help" ]]; then
   echo "Usage: ./install [dotbot options]"
@@ -22,7 +17,6 @@ if [[ "$1" == "-h" || "$1" == "--help" ]]; then
   exit 0
 fi
 
-CONFIG="install.conf.yaml"
 DOTBOT_DIR="dotbot"
 
 DOTBOT_BIN="bin/dotbot"

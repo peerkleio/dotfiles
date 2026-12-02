@@ -4,6 +4,8 @@
 - link:
     ~/.oh-my-zsh/custom/debian.zsh:
       path: profiles/debian/oh-my-zsh/custom/debian.zsh
+    ~/.gitconfig-user:
+      path: profiles/common/config/gitconfig-user-work
 - shell:
   - sudo apt update
   - sudo xargs apt install -yq < profiles/debian/packages

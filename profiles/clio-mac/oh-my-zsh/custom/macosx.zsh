@@ -28,8 +28,6 @@ if command -v dev >/dev/null 2>&1; then
   eval "$(dev _hook)"
 fi
 
-[[ -d "/opt/clio/bin/devxp" ]] && export PATH="/opt/clio/bin/devxp:$PATH"
-
 [[ -f "$HOME/.clio_profile" ]] && source "$HOME/.clio_profile"
 [[ -f "$HOME/.cargo/env" ]] && source "$HOME/.cargo/env"
 
